@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý học viên</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quản lý học viên</h1>
+
+    <form id="studentForm" novalidate data-mode="create">
+
+        <input type="hidden" id="studentId">
+
+        <div class="form-group">
+            <label for="name">Họ và tên</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Nhập họ và tên"
+                aria-describedby="nameError"
+            >
+            <small id="nameError" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Nhập email"
+                aria-describedby="emailError"
+            >
+            <small id="emailError" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="course">Khóa học</label>
+            <select id="course" aria-describedby="courseError">
+                <option value="">-- Chọn khóa học --</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML CSS">HTML CSS</option>
+                <option value="ReactJS">ReactJS</option>
+            </select>
+            <small id="courseError" class="error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="submitBtn">
+                Thêm học viên
+            </button>
+
+            <button
+                type="button"
+                id="cancelBtn"
+                class="cancel-btn"
+                hidden
+            >
+                Hủy sửa
+            </button>
+        </div>
+
+    </form>
+
+    <p id="message" class="message" hidden></p>
+
+    <div class="search-box">
+
+        <div>
+            <label for="search">Tìm kiếm</label>
+            <input
+                type="text"
+                id="search"
+                placeholder="Nhập tên hoặc email..."
+            >
+        </div>
+
+        <div>
+            <label for="filterCourse">Lọc khóa học</label>
+            <select id="filterCourse">
+                <option value="">Tất cả khóa học</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML CSS">HTML CSS</option>
+                <option value="ReactJS">ReactJS</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="list-header">
+        <h2>Danh sách học viên</h2>
+        <span id="studentCount">0 học viên</span>
+    </div>
+
+    <p id="emptyMessage" class="empty-message">
+        Chưa có học viên nào.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table id="studentTable" hidden>
+
+            <thead>
+            <tr>
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Email</th>
+                <th>Khóa học</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+
+            <tbody id="studentList"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<template id="studentTemplate">
+
+    <tr>
+
+        <td class="student-index"></td>
+        <td class="student-name"></td>
+        <td class="student-email"></td>
+        <td class="student-course"></td>
+
+        <td>
+            <div class="actions">
+
+                <button
+                    type="button"
+                    class="edit-btn"
+                >
+                    Sửa
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                >
+                    Xóa
+                </button>
+
+            </div>
+        </td>
+
+    </tr>
+
+</template>
+
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
