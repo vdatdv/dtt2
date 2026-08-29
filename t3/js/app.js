@@ -151,26 +151,38 @@ function sortUsers(userList) {
 
   const result = [...userList];
 
+  const collator = new Intl.Collator("vi", {
+    sensitivity: "base",
+  });
+
+  function getName(user) {
+    const lastName = String(user.lastName || "").trim();
+
+    const parts = lastName.split(/\s+/);
+
+    return parts[parts.length - 1] || "";
+  }
+
   if (sortType === "name-asc") {
     result.sort((a, b) => {
-      const nameA = `${a.firstName} ${a.lastName}`;
+      const nameA = getName(a);
 
-      const nameB = `${b.firstName} ${b.lastName}`;
+      const nameB = getName(b);
 
-      return nameA.localeCompare(nameB, "vi");
+      return collator.compare(nameA, nameB);
     });
   } else if (sortType === "name-desc") {
     result.sort((a, b) => {
-      const nameA = `${a.firstName} ${a.lastName}`;
+      const nameA = getName(a);
 
-      const nameB = `${b.firstName} ${b.lastName}`;
+      const nameB = getName(b);
 
-      return nameB.localeCompare(nameA, "vi");
+      return collator.compare(nameB, nameA);
     });
   } else if (sortType === "age-asc") {
-    result.sort((a, b) => a.age - b.age);
+    result.sort((a, b) => Number(a.age) - Number(b.age));
   } else if (sortType === "age-desc") {
-    result.sort((a, b) => b.age - a.age);
+    result.sort((a, b) => Number(b.age) - Number(a.age));
   }
 
   return result;
