@@ -151,13 +151,121 @@ function createUserCard(user) {
     postCount.textContent =
         `Số bài viết: ${user.postCount ?? 0}`;
 
+    const postButton =
+    document.createElement("button");
+
+    postButton.type =
+        "button";
+
+    postButton.className =
+        "post-button";
+
+    postButton.textContent =
+        "Xem bài viết";
+
+
+    const postList =
+        document.createElement("div");
+
+    postList.className =
+        "post-list hidden";
+
+
+    const posts =
+        Array.isArray(user.posts)
+            ? user.posts
+            : [];
+
+
+    if (posts.length === 0) {
+
+        const emptyPost =
+            document.createElement("p");
+
+        emptyPost.textContent =
+            "Người dùng chưa có bài viết.";
+
+        postList.appendChild(
+            emptyPost
+        );
+
+    } else {
+
+        posts.forEach(post => {
+
+            const postItem =
+                document.createElement(
+                    "div"
+                );
+
+            postItem.className =
+                "post-item";
+
+
+            const title =
+                document.createElement(
+                    "h4"
+                );
+
+            title.textContent =
+                post.title ||
+                "Không có tiêu đề";
+
+
+            const body =
+                document.createElement(
+                    "p"
+                );
+
+            body.textContent =
+                post.body ||
+                "Không có nội dung";
+
+
+            postItem.append(
+                title,
+                body
+            );
+
+
+            postList.appendChild(
+                postItem
+            );
+
+        });
+
+    }
+
+
+    postButton.addEventListener(
+        "click",
+        () => {
+
+            postList.classList.toggle(
+                "hidden"
+            );
+
+            const isHidden =
+                postList.classList.contains(
+                    "hidden"
+                );
+
+            postButton.textContent =
+                isHidden
+                    ? "Xem bài viết"
+                    : "Ẩn bài viết";
+
+        }
+    );
     info.append(
         age,
         gender,
         email,
         phone,
         company,
-        postCount
+        postCount,
+        postButton,
+        postList
     );
 
     card.append(
