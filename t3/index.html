@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuần 3 - JavaScript Async & API</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Tra cứu người dùng</h1>
+        </div>
+    </header>
+
+    <main class="container main-content">
+
+        <section class="toolbar">
+
+            <div class="form-group search-group">
+                <label for="searchInput">Tìm kiếm</label>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Nhập tên người dùng..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="genderFilter">Giới tính</label>
+
+                <select id="genderFilter">
+                    <option value="">Tất cả</option>
+                    <option value="male">Nam</option>
+                    <option value="female">Nữ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sortSelect">Sắp xếp</label>
+
+                <select id="sortSelect">
+                    <option value="">Mặc định</option>
+                    <option value="name-asc">Tên A → Z</option>
+                    <option value="name-desc">Tên Z → A</option>
+                    <option value="age-asc">Tuổi tăng dần</option>
+                    <option value="age-desc">Tuổi giảm dần</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="limitSelect">Hiển thị</label>
+
+                <select id="limitSelect">
+                    <option value="6">6 người</option>
+                    <option value="8" selected>8 người</option>
+                    <option value="12">12 người</option>
+                </select>
+            </div>
+
+        </section>
+
+        <section class="result-bar">
+            <p id="resultCount">Đang tải dữ liệu...</p>
+
+            <button
+                id="reloadBtn"
+                class="secondary-button"
+                type="button"
+            >
+                Tải lại
+            </button>
+        </section>
+
+        <section id="loadingState" class="state-box">
+            <div class="spinner"></div>
+            <p>Đang tải dữ liệu...</p>
+        </section>
+
+        <section
+            id="errorState"
+            class="state-box error-state hidden"
+        >
+            <h2>Có lỗi xảy ra</h2>
+
+            <p id="errorMessage">
+                Không thể tải dữ liệu.
+            </p>
+
+            <button id="retryBtn" type="button">
+                Thử lại
+            </button>
+        </section>
+
+        <section
+            id="emptyState"
+            class="state-box hidden"
+        >
+            <h2>Không tìm thấy kết quả</h2>
+
+            <p>
+                Hãy thử thay đổi từ khóa hoặc bộ lọc.
+            </p>
+        </section>
+
+        <section
+            id="userList"
+            class="user-list"
+        ></section>
+
+        <section
+            id="pagination"
+            class="pagination hidden"
+        >
+            <button id="firstBtn" type="button">
+                « Đầu
+            </button>
+
+            <button id="prevBtn" type="button">
+                ← Trước
+            </button>
+
+            <span id="pageInfo">
+                Trang 1 / 1
+            </span>
+
+            <button id="nextBtn" type="button">
+                Sau →
+            </button>
+
+            <button id="lastBtn" type="button">
+                Cuối »
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Dự án thực hành JavaScript Tuần 3</p>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>
